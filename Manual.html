@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso — Notepad C++ (WinUI 3)</title>
+<style>
+  :root {
+    --ink: #1e2433;
+    --muted: #5b6475;
+    --bg: #eef2f9;
+    --card: #ffffff;
+    --line: #dfe6f1;
+    --indigo: #4f46e5;
+    --violet: #7c3aed;
+    --cyan: #0891b2;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --sky: #0284c7;
+    --shadow: 0 14px 34px rgba(30, 36, 51, .10);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, #dbeafe 0%, transparent 60%),
+      radial-gradient(900px 480px at -10% 10%, #ede9fe 0%, transparent 55%),
+      var(--bg);
+    line-height: 1.65;
+  }
+  a { color: var(--indigo); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  kbd {
+    display: inline-block;
+    padding: .1em .45em;
+    border-radius: 6px;
+    border: 1px solid #c9d2e3;
+    border-bottom-width: 2px;
+    background: #f8fafc;
+    font: 600 .86em/1.4 "Cascadia Code", Consolas, monospace;
+    color: #334155;
+    white-space: nowrap;
+  }
+  code {
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 6px;
+    padding: .1em .4em;
+    font: .9em "Cascadia Code", Consolas, monospace;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    overflow: auto;
+    font: 13px/1.6 "Cascadia Code", Consolas, monospace;
+  }
+  pre .tag { color: #7dd3fc; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 20px 70px; }
+
+  /* ---------- Portada ---------- */
+  header.hero {
+    margin: 26px 0 0;
+    border-radius: 26px;
+    padding: 46px 44px 40px;
+    color: #fff;
+    background:
+      radial-gradient(600px 220px at 92% 8%, rgba(255,255,255,.20), transparent 60%),
+      linear-gradient(120deg, #312e81 0%, #4f46e5 46%, #0891b2 100%);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -70px; bottom: -110px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.10);
+  }
+  .hero .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.30);
+    color: #fff;
+    padding: 6px 13px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); margin: 16px 0 10px; line-height: 1.12; }
+  .hero p { margin: 0; max-width: 760px; color: #e8eaff; font-size: 17px; }
+  .hero .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #dbeafe; }
+  .hero .meta span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 12px; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 28px;
+    align-items: start;
+  }
+  nav.toc {
+    position: sticky;
+    top: 18px;
+    background: rgba(255,255,255,.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 14px;
+  }
+  nav.toc h2 {
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 4px 8px 10px;
+  }
+  nav.toc a {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--ink); font-size: 14px; padding: 7px 10px; border-radius: 10px;
+    text-decoration: none;
+  }
+  nav.toc a:hover { background: #eef2ff; }
+  nav.toc a .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--indigo); flex: 0 0 auto;
+  }
+  nav.toc a.c1 .dot { background: var(--indigo); }
+  nav.toc a.c2 .dot { background: var(--cyan); }
+  nav.toc a.c3 .dot { background: var(--emerald); }
+  nav.toc a.c4 .dot { background: var(--amber); }
+  nav.toc a.c5 .dot { background: var(--rose); }
+  nav.toc a.c6 .dot { background: var(--violet); }
+
+  main { min-width: 0; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    scroll-margin-top: 16px;
+  }
+  section.card > h2 {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 24px; margin: 0 0 4px;
+  }
+  section.card > h2 .ico {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 20px;
+    color: #fff; flex: 0 0 auto;
+  }
+  .ico-indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+  .ico-cyan { background: linear-gradient(135deg, #22d3ee, #0e7490); }
+  .ico-emerald { background: linear-gradient(135deg, #34d399, #047857); }
+  .ico-amber { background: linear-gradient(135deg, #fbbf24, #b45309); }
+  .ico-rose { background: linear-gradient(135deg, #fb7185, #be123c); }
+  .ico-violet { background: linear-gradient(135deg, #a78bfa, #6d28d9); }
+  .lead { color: var(--muted); margin: 6px 0 18px; }
+  h3 { font-size: 18px; margin: 24px 0 8px; }
+  h4 { font-size: 15px; margin: 18px 0 6px; color: #334155; }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 5px 0; }
+
+  /* ---------- Elementos ---------- */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tile {
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fbfdff;
+  }
+  .tile h4 { margin: 0 0 4px; }
+  .tile p { margin: 0; font-size: 14px; color: var(--muted); }
+  .tile.indigo { border-top: 4px solid var(--indigo); }
+  .tile.cyan { border-top: 4px solid var(--cyan); }
+  .tile.emerald { border-top: 4px solid var(--emerald); }
+  .tile.amber { border-top: 4px solid var(--amber); }
+  .tile.rose { border-top: 4px solid var(--rose); }
+  .tile.violet { border-top: 4px solid var(--violet); }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    background: #f1f5ff; color: #3730a3;
+    font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  tbody tr:hover { background: #f8faff; }
+  td kbd { font-size: 11.5px; }
+
+  .callout {
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+    border: 1px solid;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .callout .cico { font-size: 18px; line-height: 1.4; }
+  .callout p { margin: 0; }
+  .callout.tip { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .callout.info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .callout.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .callout.danger { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+
+  .example {
+    border: 1px solid #c7d2fe; border-left: 5px solid var(--indigo);
+    background: linear-gradient(180deg, #f5f7ff, #ffffff);
+    border-radius: 12px; padding: 16px 18px; margin: 16px 0;
+  }
+  .example .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: #4338ca; background: #e0e7ff;
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .example p { margin: 6px 0; }
+  .example .result {
+    background: #ecfdf5; border: 1px dashed #86efac; color: #065f46;
+    border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px;
+  }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li { position: relative; padding-left: 38px; margin: 10px 0; }
+  .steps > li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--indigo); color: #fff;
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+  .chip {
+    background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
+    padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  }
+  .footer {
+    text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px;
+  }
+  .footer strong { color: var(--ink); }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .nowrap { white-space: nowrap; }
+
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; order: -1; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    section.card { padding: 20px; }
+    header.hero { padding: 32px 24px; }
+  }
+  @media print {
+    body { background: #fff; }
+    nav.toc { display: none; }
+    header.hero { box-shadow: none; border-radius: 0; }
+    section.card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <span class="pill">📘 Manual de uso · WinUI 3</span>
+    <h1>Notepad C++</h1>
+    <p>Todo lo que necesitas saber para escribir, organizar, buscar, dar formato, imprimir y mejorar tus textos con el editor. Guía completa de menús, herramientas, atajos y ejemplos.</p>
+    <div class="meta">
+      <span>Versión 1.0.0.4</span>
+      <span>Windows 11</span>
+      <span>Mica · tema claro/oscuro</span>
+      <span>Sin telemetría</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc">
+      <h2>Contenido</h2>
+      <a class="c1" href="#intro"><span class="dot"></span>Introducción</a>
+      <a class="c1" href="#inicio"><span class="dot"></span>Primeros pasos</a>
+      <a class="c2" href="#editor"><span class="dot"></span>El editor</a>
+      <a class="c2" href="#archivo"><span class="dot"></span>Menú Archivo</a>
+      <a class="c2" href="#editar"><span class="dot"></span>Menú Editar</a>
+      <a class="c3" href="#formato"><span class="dot"></span>Menú Formato</a>
+      <a class="c3" href="#herramientas"><span class="dot"></span>Herramientas</a>
+      <a class="c3" href="#lmstudio"><span class="dot"></span>LM Studio</a>
+      <a class="c4" href="#ver"><span class="dot"></span>Menú Ver</a>
+      <a class="c4" href="#imprimir"><span class="dot"></span>Imprimir</a>
+      <a class="c5" href="#atajos"><span class="dot"></span>Atajos</a>
+      <a class="c5" href="#ejemplos"><span class="dot"></span>Ejemplos</a>
+      <a class="c6" href="#problemas"><span class="dot"></span>Problemas</a>
+      <a class="c6" href="#datos"><span class="dot"></span>Datos y privacidad</a>
+    </nav>
+
+    <main>
+
+      <!-- ================= INTRO ================= -->
+      <section class="card" id="intro">
+        <h2><span class="ico ico-indigo">✨</span>Introducción</h2>
+        <p class="lead">Notepad C++ es un editor de texto con pestañas para Windows 11, con formato enriquecido, búsqueda, impresión y herramientas de escritura asistidas por un modelo local.</p>
+
+        <div class="grid3">
+          <div class="tile indigo"><h4>📑 Pestañas</h4><p>Varias notas abiertas a la vez, cada una con su fuente y tamaño.</p></div>
+          <div class="tile cyan"><h4>🎨 Formato RTF</h4><p>Negrita, títulos, listas, tablas e imágenes dentro del documento.</p></div>
+          <div class="tile emerald"><h4>🔎 Búsqueda</h4><p>Buscar y reemplazar con mayúsculas y palabra completa.</p></div>
+          <div class="tile amber"><h4>🖨️ Impresión</h4><p>Configuración de papel, orientación y márgenes con vista previa.</p></div>
+          <div class="tile rose"><h4>🤖 LM Studio</h4><p>Reescribir, resumir, corregir, formalizar o traducir con IA local.</p></div>
+          <div class="tile violet"><h4>🌗 Mica</h4><p>Tema claro, oscuro o del sistema con fondo Mica y botones adaptados.</p></div>
+        </div>
+
+        <div class="callout info"><span class="cico">🔒</span><p><strong>Privacidad:</strong> el programa no envía datos a Internet. Las herramientas de escritura hablan con <em>tu</em> servidor local de LM Studio (<code>http://localhost:1234</code>). Los documentos solo se guardan donde tú decidas.</p></div>
+      </section>
+
+      <!-- ================= PRIMEROS PASOS ================= -->
+      <section class="card" id="inicio">
+        <h2><span class="ico ico-cyan">🚀</span>Primeros pasos</h2>
+        <p class="lead">Al abrir la aplicación verás la barra de título, los menús, la barra de formato, las pestañas, el editor y la barra de estado.</p>
+
+        <h3>Crear y abrir documentos</h3>
+        <ul>
+          <li><strong>Nueva pestaña:</strong> crea una nota vacía. También puedes pulsar el botón <kbd>+</kbd> junto a las pestañas.</li>
+          <li><strong>Nueva ventana:</strong> abre una segunda ventana independiente para trabajar en paralelo.</li>
+          <li><strong>Nueva pestaña de Markdown:</strong> crea una pestaña llamada <code>Sin titulo.md</code>, ideal para escribir Markdown y previsualizarlo.</li>
+          <li><strong>Abrir…:</strong> admite texto (<code>.txt</code>), Markdown (<code>.md</code>) y RTF (<code>.rtf</code>). Detecta UTF-8, UTF-16 y archivos ANSI/Latin1.</li>
+          <li><strong>Recientes:</strong> últimos 10 archivos abiertos o guardados; se conservan entre sesiones.</li>
+        </ul>
+
+        <h3>Guardar</h3>
+        <ul>
+          <li><strong>Guardar</strong> escribe en el archivo actual; si la nota es nueva, pide ubicación.</li>
+          <li><strong>Guardar como…</strong> permite elegir nombre y formato: Texto, Markdown o RTF.</li>
+          <li><strong>Guardar todo</strong> guarda todas las pestañas modificadas.</li>
+          <li>El asterisco <strong>*</strong> en la pestaña y en el título indica cambios sin guardar.</li>
+        </ul>
+
+        <h3>Restauración de sesión</h3>
+        <p>Si está activada en Configuración, al volver a abrir la app se recuperan las pestañas, el contenido y la fuente de cada una. Las ventanas nuevas abiertas con <em>Nueva ventana</em> empiezan limpias y no sobrescriben la sesión de la ventana principal.</p>
+
+        <div class="callout tip"><span class="cico">💡</span><p>Consejo: usa <kbd>Ctrl</kbd>+<kbd>N</kbd> para una pestaña nueva y <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>N</kbd> para una ventana nueva.</p></div>
+      </section>
+
+      <!-- ================= EDITOR ================= -->
+      <section class="card" id="editor">
+        <h2><span class="ico ico-indigo">📝</span>El editor</h2>
+        <p class="lead">El área central es un editor de texto enriquecido. Puedes escribir y aplicar formato sin salir de la pestaña.</p>
+
+        <h3>Barra de formato</h3>
+        <p>Los botones de la barra superior aplican:</p>
+        <div class="chips">
+          <span class="chip">Negrita (B)</span><span class="chip">Cursiva (I)</span><span class="chip">Tachado (S)</span>
+          <span class="chip">A− / A+ tamaño</span><span class="chip">Tabla</span><span class="chip">Imagen</span>
+          <span class="chip">Herramientas de escritura</span><span class="chip">Configuración</span><span class="chip">Buscar</span>
+        </div>
+
+        <h3>Fuente y tamaño por pestaña</h3>
+        <p>Cada pestaña recuerda su propia familia y tamaño de letra. Puedes cambiarlos con:</p>
+        <ul>
+          <li><strong>Editar → Fuente…</strong>: familia (Consolas, Cascadia Code, Segoe UI, etc.) y tamaño de 8 a 48 pt.</li>
+          <li>Los botones <strong>A− / A+</strong>: tamaño en pasos de 2 pt, hasta 8–48.</li>
+          <li><kbd>Ctrl</kbd> + rueda del ratón o <kbd>Ctrl</kbd> + teclado numérico <kbd>+</kbd>/<kbd>−</kbd>.</li>
+          <li>El porcentaje de zoom aparece en la barra de estado (100% = 14 pt).</li>
+        </ul>
+
+        <h3>Tablas e imágenes</h3>
+        <ul>
+          <li><strong>Formato → Insertar tabla…</strong> inserta una tabla RTF de 3 columnas con encabezados y una fila de ejemplo.</li>
+          <li><strong>Formato → Insertar imagen…</strong> admite PNG y JPEG (hasta 8 MB) y la inserta en el punto del cursor.</li>
+          <li>Las tablas e imágenes forman parte del documento RTF y se conservan al guardar como <code>.rtf</code>.</li>
+        </ul>
+
+        <h3>Deshacer, ortografía y autocorrección</h3>
+        <ul>
+          <li><strong>Deshacer / Rehacer</strong>: <kbd>Ctrl</kbd>+<kbd>Z</kbd> y <kbd>Ctrl</kbd>+<kbd>Y</kbd>.</li>
+          <li><strong>Revisión ortográfica</strong>: se activa en Configuración; subraya palabras desconocidas.</li>
+          <li><strong>Autocorrección</strong>: opcional. Corrige mayúscula inicial, dobles espacios, espacio antes de puntuación y palabras frecuentes (<code>q → que</code>, <code>xq → porque</code>, <code>porq → porque</code>, <code>d → de</code>, <code>tmb → también</code>).</li>
+        </ul>
+
+        <h3>Barra de estado</h3>
+        <p>Muestra seis datos: <strong>línea y columna</strong>, <strong>número de caracteres</strong>, <strong>formato</strong> (Texto/RTF), <strong>zoom</strong>, <strong>codificación</strong> y un indicador de estado. Puedes ocultarla desde <em>Ver → Mostrar barra de estado</em>.</p>
+      </section>
+
+      <!-- ================= ARCHIVO ================= -->
+      <section class="card" id="archivo">
+        <h2><span class="ico ico-cyan">📁</span>Menú Archivo</h2>
+        <table>
+          <thead><tr><th>Opción</th><th>Para qué sirve</th><th>Atajo</th></tr></thead>
+          <tbody>
+            <tr><td>Nueva pestaña</td><td>Crea una nota vacía.</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td></tr>
+            <tr><td>Nueva ventana</td><td>Abre otra ventana del programa, independiente.</td><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>N</kbd></td></tr>
+            <tr><td>Nueva pestaña de Markdown</td><td>Pestaña preparada para escribir Markdown y previsualizarlo.</td><td>—</td></tr>
+            <tr><td>Abrir…</td><td>Abre un archivo de texto, Markdown o RTF.</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td></tr>
+            <tr><td>Recientes</td><td>Lista de los últimos 10 archivos; incluye “Borrar lista”.</td><td>—</td></tr>
+            <tr><td>Guardar</td><td>Guarda la pestaña actual.</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
+            <tr><td>Guardar como…</td><td>Elige nombre y formato (texto, Markdown o RTF).</td><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>S</kbd></td></tr>
+            <tr><td>Guardar todo</td><td>Guarda todas las pestañas con cambios.</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></td></tr>
+            <tr><td>Configurar página…</td><td>Papel, orientación y márgenes para imprimir.</td><td>—</td></tr>
+            <tr><td>Imprimir…</td><td>Abre el diálogo de impresión con vista previa.</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td></tr>
+            <tr><td>Cerrar pestaña</td><td>Cierra la pestaña actual (pregunta si hay cambios).</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td></tr>
+            <tr><td>Cerrar ventana</td><td>Cierra la ventana y todas sus pestañas.</td><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>W</kbd></td></tr>
+            <tr><td>Salir</td><td>Cierra la aplicación.</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="callout info"><span class="cico">🗂️</span><p>Si eliges RTF al guardar, se conservan tablas, imágenes y formato. En texto plano solo se guarda el contenido, con saltos de línea CRLF compatibles.</p></div>
+      </section>
+
+      <!-- ================= EDITAR ================= -->
+      <section class="card" id="editar">
+        <h2><span class="ico ico-cyan">✏️</span>Menú Editar</h2>
+        <table>
+          <thead><tr><th>Opción</th><th>Para qué sirve</th><th>Atajo</th></tr></thead>
+          <tbody>
+            <tr><td>Deshacer / Rehacer</td><td>Revierte o repite el último cambio.</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+            <tr><td>Cortar / Copiar / Pegar</td><td>Portapapeles estándar.</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd></td></tr>
+            <tr><td>Eliminar</td><td>Borra la selección.</td><td><kbd>Supr</kbd></td></tr>
+            <tr><td>Seleccionar todo</td><td>Selecciona todo el documento.</td><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td></tr>
+            <tr><td>Buscar y reemplazar…</td><td>Diálogo con mayúsculas, palabra completa, reemplazar y reemplazar todo.</td><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td></tr>
+            <tr><td>Buscar siguiente / anterior</td><td>Repite la última búsqueda hacia delante o atrás (con vuelta al inicio/final).</td><td><kbd>F3</kbd> / <kbd>Mayús</kbd>+<kbd>F3</kbd></td></tr>
+            <tr><td>Ir a…</td><td>Salta a un número de línea.</td><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td></tr>
+            <tr><td>Fecha y hora</td><td>Inserta la fecha y hora actuales (<code>HH:mm dd/MM/aaaa</code>).</td><td><kbd>F5</kbd></td></tr>
+            <tr><td>Fuente…</td><td>Familia y tamaño de letra de la pestaña actual.</td><td>—</td></tr>
+            <tr><td>Buscar con Bing</td><td>Abre el navegador buscando la selección (o el documento).</td><td>—</td></tr>
+            <tr><td>Definir con Bing</td><td>Busca “define …” con el texto seleccionado.</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="callout tip"><span class="cico">🔍</span><p>La opción <strong>Palabra completa</strong> se aplica a Buscar siguiente, Buscar anterior y Reemplazar. Los atajos <kbd>F3</kbd>/<kbd>Mayús</kbd>+<kbd>F3</kbd> recuerdan el último término y las opciones usadas.</p></div>
+      </section>
+
+      <!-- ================= FORMATO ================= -->
+      <section class="card" id="formato">
+        <h2><span class="ico ico-emerald">🎨</span>Menú Formato</h2>
+        <div class="grid2">
+          <div class="tile emerald"><h4>Estilos de carácter</h4><p>Negrita, Cursiva, Tachado y Borrar formato (vuelve a la fuente y tamaño de la pestaña).</p></div>
+          <div class="tile emerald"><h4>Tamaño de fuente</h4><p>Aumentar o disminuir 2 pt, con límites de 8 a 48 pt.</p></div>
+          <div class="tile emerald"><h4>Títulos</h4><p>Título 1, Título 2 y Cuerpo para estructurar el documento.</p></div>
+          <div class="tile emerald"><h4>Listas y sangría</h4><p>Viñetas, lista numerada, aumentar y reducir sangría.</p></div>
+          <div class="tile emerald"><h4>Insertar tabla</h4><p>Tabla de 3 columnas con encabezados y fila de ejemplo.</p></div>
+          <div class="tile emerald"><h4>Insertar imagen</h4><p>PNG/JPEG hasta 8 MB, incrustada en el documento.</p></div>
+        </div>
+        <div class="callout info"><span class="cico">📌</span><p>El formato se aplica a la selección o, si no hay selección, al texto que escribas a continuación.</p></div>
+      </section>
+
+      <!-- ================= HERRAMIENTAS ================= -->
+      <section class="card" id="herramientas">
+        <h2><span class="ico ico-emerald">🧰</span>Menú Herramientas</h2>
+
+        <h3>Configuración</h3>
+        <p>Abre una ventana con todos los ajustes, organizados en tarjetas:</p>
+        <div class="grid2">
+          <div class="tile violet"><h4>Apariencia</h4><p>Tema (claro, oscuro o sistema), ajuste de línea, revisión ortográfica, autocorrección y barra de estado.</p></div>
+          <div class="tile violet"><h4>Sesión</h4><p>Restaurar las pestañas y el contenido al arrancar.</p></div>
+          <div class="tile violet"><h4>Herramientas de escritura</h4><p>Endpoint y modelo de LM Studio.</p></div>
+          <div class="tile violet"><h4>Guardar / Cancelar</h4><p>Los cambios se aplican al guardar; Cancelar los descarta.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= LM STUDIO ================= -->
+      <section class="card" id="lmstudio">
+        <h2><span class="ico ico-rose">🤖</span>Herramientas de escritura (LM Studio)</h2>
+        <p class="lead">Es una ayuda opcional que usa un modelo de lenguaje ejecutado en tu propio PC a través de LM Studio. No requiere Internet ni cuenta en la nube.</p>
+
+        <h3>Qué puede hacer</h3>
+        <table>
+          <thead><tr><th>Acción</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Reescribir</td><td>Reformula el texto manteniendo el significado.</td></tr>
+            <tr><td>Resumir</td><td>Reduce el texto a unas pocas líneas.</td></tr>
+            <tr><td>Corregir ortografía y gramática</td><td>Devuelve el texto corregido.</td></tr>
+            <tr><td>Hacer más formal</td><td>Cambia el registro a un tono más profesional.</td></tr>
+            <tr><td>Traducir al inglés</td><td>Traduce el texto seleccionado o el documento.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Cómo usarlo</h3>
+        <ol class="steps">
+          <li>Abre LM Studio y carga un modelo.</li>
+          <li>En LM Studio, pestaña <em>Developer</em> → <strong>Start Server</strong> (puerto 1234).</li>
+          <li>En Notepad C++, revisa <em>Herramientas → Configuración → Herramientas de escritura</em>: endpoint <code>http://localhost:1234</code> y el nombre del modelo.</li>
+          <li>Selecciona el texto (o deja el cursor para usar todo el documento) y abre <em>Herramientas → Herramientas de escritura…</em>.</li>
+          <li>Elige la acción y pulsa <strong>Generar</strong>. El resultado aparece en “Resultado”.</li>
+          <li>Pulsa <strong>Reemplazar selección</strong> o <strong>Insertar</strong>.</li>
+        </ol>
+
+        <div class="callout warn"><span class="cico">⚠️</span><p>Si LM Studio no está iniciado, verás un mensaje de error de conexión. El resto del editor sigue funcionando con normalidad.</p></div>
+
+        <div class="example">
+          <span class="tag">Ejemplo</span>
+          <p><strong>Texto original:</strong> “hola q tal, tmb queria decirte q el informe esta listo”</p>
+          <p><strong>Acción:</strong> Corregir ortografía y gramática → <strong>Reemplazar selección</strong>.</p>
+          <div class="result">“Hola, ¿qué tal? También quería decirte que el informe está listo.”</div>
+        </div>
+      </section>
+
+      <!-- ================= VER ================= -->
+      <section class="card" id="ver">
+        <h2><span class="ico ico-amber">👁️</span>Menú Ver</h2>
+        <table>
+          <thead><tr><th>Opción</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td>Zoom → Acercar / Alejar</td><td>Aumenta o reduce el tamaño del texto en pasos de 2 pt. El porcentaje se ve en la barra de estado.</td></tr>
+            <tr><td>Zoom → Restablecer (100%)</td><td>Vuelve a 14 pt.</td></tr>
+            <tr><td>Markdown → Con formato</td><td>Vista previa renderizada del Markdown del documento: títulos, listas, negrita, cursiva y código.</td></tr>
+            <tr><td>Markdown → Sintaxis</td><td>Muestra el texto Markdown original en una fuente monoespaciada.</td></tr>
+            <tr><td>Tema claro / oscuro / sistema</td><td>Cambia toda la interfaz y el fondo Mica. “Sistema” sigue el tema de Windows.</td></tr>
+            <tr><td>Ajuste de línea</td><td>Parte las líneas largas al ancho de la ventana o las deja con scroll horizontal.</td></tr>
+            <tr><td>Mostrar barra de estado</td><td>Muestra u oculta la barra inferior.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="example">
+          <span class="tag">Ejemplo Markdown</span>
+          <pre><span class="tag">#</span> Título principal
+<span class="tag">##</span> Sección
+- Primer punto
+- Segundo punto
+Texto con **negrita**, *cursiva* y `código`.</pre>
+          <p>Con <strong>Con formato</strong> verás el título grande, la sección, las viñetas y los estilos aplicados. Con <strong>Sintaxis</strong> verás exactamente el texto anterior.</p>
+        </div>
+      </section>
+
+      <!-- ================= IMPRIMIR ================= -->
+      <section class="card" id="imprimir">
+        <h2><span class="ico ico-amber">🖨️</span>Configurar página e imprimir</h2>
+        <p class="lead">La impresión usa el texto del documento y respeta el papel, la orientación y los márgenes configurados.</p>
+
+        <ol class="steps">
+          <li>Abre <em>Archivo → Configurar página…</em>.</li>
+          <li>Elige el <strong>tamaño de papel</strong>: A4, Carta, Legal u Oficio.</li>
+          <li>Elige la <strong>orientación</strong>: Vertical u Horizontal.</li>
+          <li>Indica los <strong>márgenes</strong> en centímetros (0,5–5).</li>
+          <li>Pulsa Aceptar y luego <em>Archivo → Imprimir…</em> (<kbd>Ctrl</kbd>+<kbd>P</kbd>).</li>
+          <li>En el diálogo de Windows puedes cambiar de impresora (por ejemplo, <em>Microsoft Print to PDF</em>) y confirmar.</li>
+        </ol>
+
+        <div class="callout info"><span class="cico">ℹ️</span><p>La vista previa pagina el texto automáticamente, ajusta las líneas largas al ancho útil y usa la fuente y el tamaño de la pestaña (entre 8 y 14 pt para impresión). El contenido se imprime como texto: las tablas e imágenes RTF no se incluyen en la hoja.</p></div>
+      </section>
+
+      <!-- ================= ATAJOS ================= -->
+      <section class="card" id="atajos">
+        <h2><span class="ico ico-rose">⌨️</span>Atajos de teclado</h2>
+        <table>
+          <thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nueva pestaña</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>N</kbd></td><td>Nueva ventana</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Abrir archivo</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Guardar</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>S</kbd></td><td>Guardar como</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></td><td>Guardar todo</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd> / <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>W</kbd></td><td>Cerrar pestaña / ventana</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Deshacer / Rehacer</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd></td><td>Cortar / Copiar / Pegar</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Seleccionar todo</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd></td><td>Negrita / Cursiva</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>X</kbd></td><td>Tachado</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Buscar y reemplazar</td></tr>
+            <tr><td><kbd>F3</kbd> / <kbd>Mayús</kbd>+<kbd>F3</kbd></td><td>Buscar siguiente / anterior</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Ir a línea</td></tr>
+            <tr><td><kbd>F5</kbd></td><td>Insertar fecha y hora</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Imprimir</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Zoom al 100%</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>−</kbd> (teclado numérico)</td><td>Acercar / alejar</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + rueda del ratón</td><td>Acercar / alejar</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Abrir este manual</td></tr>
+          </tbody>
+        </table>
+        <div class="callout tip"><span class="cico">💡</span><p>Los atajos funcionan aunque el foco esté en el editor. <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>−</kbd> se refiere al teclado numérico; en un portátil usa <kbd>Ctrl</kbd> + rueda o los botones A−/A+.</p></div>
+      </section>
+
+      <!-- ================= EJEMPLOS ================= -->
+      <section class="card" id="ejemplos">
+        <h2><span class="ico ico-violet">🧪</span>Ejemplos prácticos</h2>
+
+        <div class="example">
+          <span class="tag">Ejemplo 1 · Tabla e imagen</span>
+          <ol>
+            <li>Abre una pestaña nueva.</li>
+            <li>Escribe un título y pulsa <kbd>Enter</kbd>.</li>
+            <li><em>Formato → Insertar tabla…</em> y escribe en las celdas.</li>
+            <li>Coloca el cursor al final y usa <em>Formato → Insertar imagen…</em>.</li>
+            <li>Guarda como <code>.rtf</code> para conservar tabla, imagen y formato.</li>
+          </ol>
+          <div class="result">La tabla y la imagen quedan incrustadas en el documento y se recuperan al volver a abrirlo.</div>
+        </div>
+
+        <div class="example">
+          <span class="tag">Ejemplo 2 · Buscar con palabra completa</span>
+          <p>Documento: <code>dosados dos</code></p>
+          <ol>
+            <li><kbd>Ctrl</kbd>+<kbd>F</kbd> y escribe <code>dos</code>.</li>
+            <li>Marca <strong>Palabra completa</strong>.</li>
+            <li>Pulsa <strong>Buscar siguiente</strong>.</li>
+          </ol>
+          <div class="result">Se selecciona el “dos” independiente (columna 9), no el que forma parte de “dosados”.</div>
+        </div>
+
+        <div class="example">
+          <span class="tag">Ejemplo 3 · Reescribir con LM Studio</span>
+          <p>Selecciona el párrafo:</p>
+          <div class="result" style="background:#f8fafc;border-color:#cbd5e1;color:#334155">“El proyecto va bien pero necesitamos más tiempo para terminar las pruebas.”</div>
+          <ol>
+            <li><em>Herramientas → Herramientas de escritura…</em></li>
+            <li>Acción: <strong>Hacer más formal</strong> → <strong>Generar</strong>.</li>
+            <li>Cuando aparezca el resultado, pulsa <strong>Reemplazar selección</strong>.</li>
+          </ol>
+          <div class="result">“El proyecto avanza satisfactoriamente, aunque requerimos más tiempo para finalizar las pruebas.”</div>
+        </div>
+
+        <div class="example">
+          <span class="tag">Ejemplo 4 · Imprimir a PDF</span>
+          <ol>
+            <li><em>Archivo → Configurar página…</em>: A4, Vertical, márgenes 2 cm.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+            <li>Impresora: <em>Microsoft Print to PDF</em>.</li>
+            <li>Revisa la vista previa y pulsa Imprimir; elige dónde guardar el PDF.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <span class="tag">Ejemplo 5 · Crear una nota Markdown</span>
+          <ol>
+            <li><em>Archivo → Nueva pestaña de Markdown</em>.</li>
+            <li>Escribe encabezados con <code>#</code>, listas con <code>-</code> y énfasis con <code>**</code>.</li>
+            <li><em>Ver → Markdown → Con formato</em> para revisar el resultado.</li>
+            <li>Guarda como <code>.md</code>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= PROBLEMAS ================= -->
+      <section class="card" id="problemas">
+        <h2><span class="ico ico-rose">🛠️</span>Preguntas frecuentes y problemas</h2>
+
+        <h3>No conecta con LM Studio</h3>
+        <ul>
+          <li>Comprueba que LM Studio tenga el servidor iniciado en el puerto 1234.</li>
+          <li>Verifica el endpoint en Configuración; debe ser <code>http://localhost:1234</code>.</li>
+          <li>El modelo configurado debe estar cargado en LM Studio.</li>
+        </ul>
+
+        <h3>El fondo Mica se ve sólido</h3>
+        <p>Tras instalar o actualizar el paquete, Windows puede tardar en recomponer el fondo. La app lo detecta al arrancar y lo recompone sola (puede ocultarse un instante). Si persistiera, cambia de tema y vuelve, o usa <code>fix_mica.ps1</code> como respaldo.</p>
+
+        <h3>La impresión no incluye tablas o imágenes</h3>
+        <p>La impresión envía el texto del documento. Para conservar tablas e imágenes, guarda y comparte el archivo <code>.rtf</code>.</p>
+
+        <h3>He cerrado sin guardar</h3>
+        <p>El programa pregunta pestaña a pestaña. Si descartas, ese contenido no se puede recuperar. La restauración de sesión guarda el estado al cerrar correctamente.</p>
+
+        <h3>Dos ventanas y la sesión</h3>
+        <p>La ventana principal conserva la sesión; las ventanas nuevas abren una nota limpia y no sobrescriben la sesión principal.</p>
+
+        <h3>Formato frente a texto plano</h3>
+        <p>Guardar como <code>.txt</code> conserva solo el texto; el formato enriquecido requiere <code>.rtf</code>. Al abrir un archivo ANSI sin BOM, se detecta y se conservan los acentos.</p>
+      </section>
+
+      <!-- ================= DATOS ================= -->
+      <section class="card" id="datos">
+        <h2><span class="ico ico-violet">🔐</span>Datos y privacidad</h2>
+        <ul>
+          <li><strong>Ajustes y sesión:</strong> se guardan en el almacenamiento local del paquete (<code>%LOCALAPPDATA%\Packages\NotepadCppWinUI_…</code>).</li>
+          <li><strong>Recientes:</strong> solo rutas de archivos abiertos o guardados; puedes borrar la lista desde el menú.</li>
+          <li><strong>Documentos:</strong> se guardan únicamente donde tú indicas.</li>
+          <li><strong>Red:</strong> la única conexión es a tu servidor local de LM Studio cuando usas las herramientas de escritura. No hay telemetría ni servicios en la nube.</li>
+        </ul>
+        <div class="callout tip"><span class="cico">✅</span><p>Este manual se abre desde <em>Ayuda → Manual de uso</em> o con <kbd>F1</kbd>, y también puedes imprimirlo desde el navegador.</p></div>
+      </section>
+
+      <div class="footer">
+        <strong>Notepad C++</strong> · Manual de uso · Versión 1.0.0.4 · Windows 11 · WinUI 3<br>
+        Editor local, sin telemetría. Hecho para escribir mejor.
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

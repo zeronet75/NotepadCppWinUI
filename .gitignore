@@ -1,0 +1,26 @@
+# Compilación y artefactos
+bin/
+obj/
+AppPackages/
+*.msix
+*.appx
+*.msixbundle
+*.appxbundle
+
+# Certificados y secretos locales
+*.pfx
+.pfx-password
+*.cer
+
+# Datos locales / artefactos
+Data/
+artifacts/
+dist/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Documento histórico local
+FINAL_STATUS.md
