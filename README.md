@@ -18,21 +18,21 @@ En la página de [**Releases**](https://github.com/zeronet75/NotepadCppWinUI/rel
 
 | Formato | Archivo | Cuándo usarlo |
 |---|---|---|
-| **Instalador** | `NotepadCppWinUI-Setup-1.0.0.4.zip` | Instalación normal con menú Inicio y actualizaciones MSIX. |
-| **Portable** | `NotepadCppWinUI-Portable-1.0.0.4.zip` | Sin instalar nada: descomprimir y ejecutar. |
+| **Instalador** | `NotepadCppWinUI-Setup-1.0.0.5.zip` | Instalación normal con menú Inicio y actualizaciones MSIX. |
+| **Portable** | `NotepadCppWinUI-Portable-1.0.0.5.zip` | Sin instalar nada: descomprimir y ejecutar. |
 
 ### Instalador (MSIX)
 
-1. Descarga y extrae `NotepadCppWinUI-Setup-1.0.0.4.zip`.
+1. Descarga y extrae `NotepadCppWinUI-Setup-1.0.0.5.zip`.
 2. Ejecuta **`Instalar.cmd`** y acepta la elevación de administrador.
-3. El instalador confía en el certificado incluido (`OpenCode.cer`) e instala la aplicación.
+3. El instalador confía en el certificado incluido (`OpenCode.cer`), instala la aplicación y crea un **acceso directo en el escritorio**.
 4. Al terminar, Notepad C++ se abre automáticamente.
 
 > El certificado es **autofirmado** (proyecto sin certificado comercial). Windows puede mostrar SmartScreen o "aplicación desconocida"; es esperado. Si el ZIP viene bloqueado, abre sus propiedades y marca **Desbloquear**.
 
 ### Portable
 
-1. Descarga y extrae `NotepadCppWinUI-Portable-1.0.0.4.zip`.
+1. Descarga y extrae `NotepadCppWinUI-Portable-1.0.0.5.zip`.
 2. Ejecuta **`NotepadCppWinUI.exe`**.
 
 Los ajustes, la sesión y los recientes se guardan en la carpeta **`Data`** junto al EXE. No requiere instalación ni administrador.
@@ -52,6 +52,7 @@ Los ajustes, la sesión y los recientes se guardan en la carpeta **`Data`** junt
 - **Markdown**: vista con formato y vista de sintaxis.
 - **Herramientas de escritura (LM Studio)**: reescribir, resumir, corregir, hacer más formal y traducir al inglés, usando un servidor local.
 - **Tema claro, oscuro o del sistema** con **Mica** en la versión instalada.
+- **Icono propio** de editor de texto en el ejecutable, la ventana, la barra de tareas y los mosaicos del paquete.
 - **Manual de uso** HTML incluido (`Ayuda → Manual de uso` o **F1**), con ejemplos y todos los menús.
 - **Privacidad**: sin telemetría ni nube; la única conexión es a tu LM Studio local.
 
@@ -144,4 +145,4 @@ NotepadCppWinUI/
 
 Creado con **WinUI 3 / Windows App SDK** y **.NET 10**. Inspirado en el clásico Notepad de Windows, con pestañas y herramientas modernas.
 
-Versión **1.0.0.4** · 30/11/2026
+Versión **1.0.0.5** · 30/11/2026

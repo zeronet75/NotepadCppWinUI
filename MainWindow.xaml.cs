@@ -137,6 +137,12 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarDrag);
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (!string.IsNullOrEmpty(exe)) AppWindow.SetIcon(exe);
+        }
+        catch { }
         _autoTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
         _autoTimer.Tick += AutoTimer_Tick;
 

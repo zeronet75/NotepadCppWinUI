@@ -1,16 +1,21 @@
-# Notepad C++ 1.0.0.4 — Notas de la versión
+# Notepad C++ 1.0.0.5 — Notas de la versión
 
 Editor de texto WinUI 3 para Windows 11, con pestañas, formato RTF, impresión, Markdown y herramientas de escritura con LM Studio.
 
+## Novedades de esta versión
+
+- **Icono propio** de editor de texto (libreta y lápiz) aplicado al ejecutable, a la ventana, a la barra de tareas y a los logos del paquete MSIX (incluido el mosaico ancho).
+- **Acceso directo en el escritorio**: el instalador crea automáticamente "Notepad C++" en el escritorio de Windows.
+
 ## Descargas
 
-- **Instalador** — `NotepadCppWinUI-Setup-1.0.0.4.zip`
+- **Instalador** — `NotepadCppWinUI-Setup-1.0.0.5.zip`
   - Extrae y ejecuta `Instalar.cmd` (administrador).
-  - Instala el certificado autofirmado incluido y el paquete MSIX.
-- **Portable** — `NotepadCppWinUI-Portable-1.0.0.4.zip`
+  - Instala el certificado autofirmado, el paquete MSIX y crea el acceso directo.
+- **Portable** — `NotepadCppWinUI-Portable-1.0.0.5.zip`
   - Extrae y ejecuta `NotepadCppWinUI.exe`. Guarda los datos en `Data\`.
 
-## Novedades y contenido
+## Contenido
 
 - Interfaz WinUI 3 con Mica y temas claro/oscuro/sistema.
 - Pestañas con restauración de sesión, fuentes y tamaños por pestaña.
@@ -38,4 +43,4 @@ Editor de texto WinUI 3 para Windows 11, con pestañas, formato RTF, impresión,
 
 ## Verificación
 
-Build sin errores, suite de humo WinUI (`smoke_test.ps1`) con 11 comprobaciones en verde y pruebas manuales del instalador y la versión portable.
+Build sin errores, icono comprobado en EXE y paquete, acceso directo probado, suite de humo WinUI (`smoke_test.ps1`) con 11 comprobaciones en verde y pruebas manuales del instalador y la versión portable.
