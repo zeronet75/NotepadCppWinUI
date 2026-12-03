@@ -46,7 +46,7 @@ if ($pkg) { Remove-AppxPackage -Package $pkg.PackageFullName -ErrorAction Silent
 Start-Sleep -Milliseconds 400
 $cerPath = Join-Path $root 'OpenCode.cer'
 if (Test-Path $cerPath) {
-    try { Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\TrustedPeople' | Out-Null } catch { }
+    try { Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\TrustedPeople' | Out-Null } catch { Write-Warning "Import-Certificate fallo: $($_.Exception.Message)" }
 }
 Add-AppxPackage -Path $signed
 $pkg = Get-AppxPackage -Name 'NotepadCppWinUI'

@@ -1591,7 +1591,7 @@ public sealed partial class MainWindow : Window
             if (SettingsStore.TryGetValue("PageLandscape", out var pl) && pl is bool pll) _pageLandscape = pll;
             if (SettingsStore.TryGetValue("PageMarginCm", out var pm) && pm is double pmm) _pageMarginCm = pmm;
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[LoadSettings] Error: {ex.Message}"); }
         _settingsBaseline.Clear();
         _settingsBaseline["Theme"] = ThemeName(_theme);
         _settingsBaseline["Wrap"] = _wrap;
@@ -1635,7 +1635,7 @@ public sealed partial class MainWindow : Window
             Persist("PageLandscape", _pageLandscape);
             Persist("PageMarginCm", _pageMarginCm);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SaveSettings] Warning: {ex.Message}"); }
     }
 
     private void ApplyTheme()
@@ -2153,7 +2153,7 @@ public sealed partial class MainWindow : Window
                 _active = _tabs[data.Selected];
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[LoadSession] Error: {ex.Message}"); }
     }
 
     private void SaveSession()
@@ -2177,9 +2177,10 @@ public sealed partial class MainWindow : Window
             }
             File.WriteAllText(SessionPath, JsonSerializer.Serialize(data));
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SaveSession] Error: {ex.Message}"); }
     }
 }
+
 
 
 
